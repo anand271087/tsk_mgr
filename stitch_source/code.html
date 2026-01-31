@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Task Manager Dashboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#258cf4",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom checkbox style from snippet */
+        :root {
+            --checkbox-tick-svg: url('data:image/svg+xml,%3csvg viewBox=%270 0 16 16%27 fill=%27rgb(255,255,255)%27 xmlns=%27http://www.w3.org/2000/svg%27%3e%3cpath d=%27M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z%27/%3e%3c/svg%3e');
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen transition-colors duration-200">
+<!-- Main Layout Container -->
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Navigation Header (Modified from TopNavBar) -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e5e7eb] dark:border-[#2d3748] bg-white dark:bg-[#1a222c] px-6 lg:px-40 py-3 shadow-sm">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">task_alt</span>
+</div>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">TaskFlow</h2>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-sm text-gray-500 dark:text-gray-400 hidden sm:block">Welcome back, User</span>
+</div>
+</header>
+<!-- Content Container -->
+<main class="flex-1 flex justify-center py-10 px-4 md:px-0">
+<div class="layout-content-container flex flex-col w-full max-w-[640px] bg-white dark:bg-[#1a222c] rounded-xl shadow-lg p-6 md:p-10">
+<!-- Page Heading (Modified from PageHeading) -->
+<div class="flex flex-wrap justify-between gap-3 mb-8">
+<h1 class="text-[#111418] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">
+                        Your Tasks
+                    </h1>
+</div>
+<!-- Task List (Modified from Checklists) -->
+<div class="flex flex-col gap-1 mb-8">
+<label class="flex items-center gap-x-4 py-4 px-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark transition-colors cursor-pointer group">
+<input class="h-6 w-6 rounded border-[#dbe0e6] dark:border-[#4a5568] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:outline-none transition-all" type="checkbox"/>
+<span class="text-[#111418] dark:text-gray-200 text-lg font-normal leading-normal group-hover:text-primary transition-colors">Finish homework</span>
+</label>
+<label class="flex items-center gap-x-4 py-4 px-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark transition-colors cursor-pointer group">
+<input class="h-6 w-6 rounded border-[#dbe0e6] dark:border-[#4a5568] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:outline-none transition-all" type="checkbox"/>
+<span class="text-[#111418] dark:text-gray-200 text-lg font-normal leading-normal group-hover:text-primary transition-colors">Call John</span>
+</label>
+<label class="flex items-center gap-x-4 py-4 px-3 rounded-lg hover:bg-background-light dark:hover:bg-background-dark transition-colors cursor-pointer group">
+<input class="h-6 w-6 rounded border-[#dbe0e6] dark:border-[#4a5568] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:outline-none transition-all" type="checkbox"/>
+<span class="text-[#111418] dark:text-gray-200 text-lg font-normal leading-normal group-hover:text-primary transition-colors">Buy groceries</span>
+</label>
+</div>
+<!-- Divider -->
+<hr class="border-[#e5e7eb] dark:border-[#2d3748] mb-8"/>
+<!-- New Task Input (Modified from TextField) -->
+<div class="flex flex-col gap-4 mb-10">
+<label class="flex flex-col gap-2">
+<p class="text-[#111418] dark:text-gray-200 text-base font-semibold leading-normal">New Task</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111418] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#dbe0e6] dark:border-[#4a5568] bg-white dark:bg-[#101922] h-14 placeholder:text-[#60758a] p-[15px] text-base font-normal leading-normal transition-all" placeholder="Enter a new task..." value=""/>
+</label>
+<!-- Add Task Button (Modified from SingleButton) -->
+<button class="flex min-w-[84px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-5 bg-primary hover:bg-primary/90 text-white text-lg font-bold leading-normal tracking-[0.015em] transition-colors shadow-md active:scale-[0.98]">
+<span class="material-symbols-outlined mr-2">add</span>
+<span class="truncate">Add Task</span>
+</button>
+</div>
+<!-- Logout Section -->
+<div class="mt-auto pt-4 border-t border-[#e5e7eb] dark:border-[#2d3748] flex justify-center">
+<button class="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400 font-medium transition-colors p-2 rounded-lg">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer Decoration -->
+<footer class="text-center py-6 text-gray-400 dark:text-gray-600 text-sm">
+            © 2024 TaskFlow Manager. Minimalist Design.
+        </footer>
+</div>
+</body></html>
